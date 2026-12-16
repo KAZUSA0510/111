@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "example-only",
+  "series_id": "example-series",
+  "assets": [
+    {
+      "asset_id": "example-icon",
+      "source_path": "/input/assets/example-icon.png",
+      "sha256": "COMPUTE_SHA256_AT_RUNTIME",
+      "object": "object-named-by-the-case",
+      "kind": "icon",
+      "bindings": [
+        {
+          "figure_id": "figure-a",
+          "stage_id": "process",
+          "node_id": "process",
+          "instance_count": 1
+        }
+      ]
+    }
+  ],
+  "style_references": [
+    {
+      "source_path": "/input/style-reference.png",
+      "use": "visual-style-only"
+    }
+  ]
+}

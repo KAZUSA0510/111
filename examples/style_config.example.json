@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "case_id": "example-only",
+  "series_id": "example-series",
+  "reference_figure_id": "figure-a",
+  "canvas": {
+    "background": "#FFFFFF",
+    "orientation_rule": "preserve-each-source-figure",
+    "margin_px": 32
+  },
+  "palette": {
+    "primary_fill": "#DCEAF7",
+    "primary_stroke": "#285A84",
+    "text": "#17232D",
+    "connector": "#52616B",
+    "accent": "#D47A2A"
+  },
+  "typography": {
+    "font_family": "Arial",
+    "fallbacks": ["Helvetica", "sans-serif"],
+    "title_size_px": 24,
+    "node_label_size_px": 18,
+    "annotation_size_px": 14,
+    "title_weight": 600,
+    "node_label_weight": 400,
+    "line_height": 1.25
+  },
+  "shape": {
+    "corner_radius_px": 8,
+    "stroke_width_px": 2,
+    "shadow": "none"
+  },
+  "icons": {
+    "rendering": "reuse-designated-asset-master",
+    "scaling": "uniform-preserve-aspect-ratio"
+  },
+  "connectors": {
+    "stroke_width_px": 2,
+    "line_style": "solid",
+    "arrowhead": "single-filled-triangle"
+  },
+  "layout": {
+    "alignment": "center-aligned-within-each-original-layout",
+    "node_gap_px": 32,
+    "legend_position": "preserve-source"
+  },
+  "exceptions": [],
+  "sources": {
+    "palette": "explicit-or-reference-at-runtime",
+    "typography": "explicit-or-reference-at-runtime",
+    "unprovided_values": "default"
+  }
+}

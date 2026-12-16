@@ -1,0 +1,27 @@
+{
+  "case_id": "example-only",
+  "series_id": "example-series",
+  "asset_mapping_path": "asset_mapping.json",
+  "style_config_path": "style_config.json",
+  "validate_asset_hashes": true,
+  "validate_style_config": true,
+  "validate_binding_targets": true,
+  "figures": [
+    {
+      "figure_id": "figure-a",
+      "operation": "restyle",
+      "source_path": "/input/figure-a.svg",
+      "svg": "figures/figure-a.svg",
+      "png": "figures/figure-a.png",
+      "orientation": "landscape",
+      "node_ids": ["input", "process", "output"],
+      "node_count": 3,
+      "preserve_text": ["Input", "Process", "Output", "25 °C"],
+      "relations": [
+        {"from": "input", "to": "process", "direction": "forward"},
+        {"from": "process", "to": "output", "direction": "forward"}
+      ],
+      "asset_counts": {"example-icon": 1}
+    }
+  ]
+}
