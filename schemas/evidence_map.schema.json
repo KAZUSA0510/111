@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Page-level scientific evidence ledger",
+  "type": "object",
+  "required": ["case_id", "sources", "entries"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+          "citation": {"type": "string"},
+          "version": {"type": "string"},
+          "role": {"type": "string", "enum": ["paper", "supplement", "dataset", "template", "starting_deck", "task", "other"]}
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_id", "evidence_type", "claim", "support_relation", "locator"],
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^E[0-9A-Za-z_-]+$"},
+          "source_id": {"type": "string"},
+          "evidence_type": {"type": "string", "enum": ["authors_result", "method", "prior_work", "schematic", "definition", "limitation", "task_metadata"]},
+          "claim": {"type": "string", "description": "The limited proposition this item can support, not a stronger causal interpretation."},
+          "support_relation": {"type": "string", "enum": ["supports", "qualifies", "contradicts", "defines"]},
+          "pdf_page": {"type": "integer", "minimum": 1, "description": "One-based physical PDF page."},
+          "printed_page": {"type": ["string", "integer"]},
+          "section": {"type": "string"},
+          "locator": {"type": "string", "description": "Figure/table/equation/section/task field or other specific locator."},
+          "quote": {"type": "string", "description": "Short verbatim source excerpt; leave empty only with text_unavailable_reason."},
+          "caption": {"type": "string"},
+          "text_unavailable_reason": {"type": "string"},
+          "short_citation": {"type": "string"},
+          "conditions": {"type": "array", "items": {"type": "string"}},
+          "uncertainty": {"type": "string"},
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "raw_text": {"type": "string"},
+                "value": {"type": ["string", "number"]},
+                "unit": {"type": "string"},
+                "uncertainty": {"type": "string"},
+                "sample_size": {"type": ["string", "integer"]},
+                "comparator": {"type": "string"}
+              }
+            }
+          },
+          "asset_path": {"type": "string"},
+          "asset_sha256": {"type": "string"},
+          "crop_normalized_box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "ocr_derived": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

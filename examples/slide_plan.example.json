@@ -1,0 +1,55 @@
+{
+  "_example": "SYNTHETIC INTERFACE EXAMPLE ONLY — replace every path and statement with actual case evidence",
+  "case_id": "EXAMPLE_SYNTHETIC_001",
+  "title": "Synthetic interface demonstration",
+  "language": "en",
+  "audience": "methods audience (example)",
+  "duration_minutes": 2,
+  "existing_slides": "remove",
+  "expected_slide_count": 2,
+  "slide_count_max": 2,
+  "slides": [
+    {
+      "id": "S01",
+      "action": "new",
+      "layout": "Title Slide",
+      "title": "Synthetic example: evidence mapping interface",
+      "bullets": [
+        {"text": "EXAMPLE ONLY — not a scientific presentation", "level": 0, "evidence_ids": ["E001"]}
+      ],
+      "evidence_ids": ["E001"],
+      "notes": {
+        "purpose": "Explain that this file demonstrates the interface only.",
+        "talk_track": "Do not present the synthetic statements as research findings.",
+        "transition": "Move to the placeholder result to inspect its evidence identifier.",
+        "qa": "The full output contract is shown in case.example.json.",
+        "evidence_ids": ["E001"]
+      }
+    },
+    {
+      "id": "S02",
+      "action": "new",
+      "layout": "Title and Content",
+      "title": "EXAMPLE: one claim maps to one source figure",
+      "bullets": [
+        {"text": "Synthetic value: 1 → 2 arbitrary units", "level": 0, "evidence_ids": ["E002"]},
+        {"text": "No real experiment is represented", "level": 0, "evidence_ids": ["E002"]}
+      ],
+      "evidence_ids": ["E002"],
+      "visuals": [
+        {
+          "path": "/app/work/assets/EXAMPLE-figure.png",
+          "evidence_id": "E002",
+          "caption": "SYNTHETIC FIGURE — Example source, Fig. X, PDF p. 1"
+        }
+      ],
+      "notes": {
+        "purpose": "Demonstrate the distinction between visible content and source notes.",
+        "talk_track": "Explain that the actual workflow would verify units and figure identity against the real paper.",
+        "transition": "End of the synthetic example.",
+        "qa": "Evidence E002 stores the placeholder quote and numeric conditions.",
+        "evidence_ids": ["E002"]
+      }
+    }
+  ]
+}

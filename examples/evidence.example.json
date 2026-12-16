@@ -1,0 +1,49 @@
+{
+  "_example": "SYNTHETIC DATA — all statements below are placeholders, not research findings",
+  "case_id": "EXAMPLE_SYNTHETIC_001",
+  "sources": [
+    {
+      "source_id": "example_paper",
+      "path": "/input/EXAMPLE_ONLY.pdf",
+      "citation": "Synthetic example source; no real publication",
+      "role": "paper"
+    },
+    {
+      "source_id": "example_task",
+      "path": "/input/case.json",
+      "citation": "Synthetic task metadata",
+      "role": "task"
+    }
+  ],
+  "entries": [
+    {
+      "evidence_id": "E001",
+      "source_id": "example_task",
+      "evidence_type": "task_metadata",
+      "claim": "EXAMPLE: The requested audience is a methods audience and the slide limit is exactly two.",
+      "support_relation": "defines",
+      "locator": "case.json: task",
+      "quote": "EXAMPLE: Make exactly two slides for a methods audience.",
+      "short_citation": "Synthetic case, task field"
+    },
+    {
+      "evidence_id": "E002",
+      "source_id": "example_paper",
+      "evidence_type": "authors_result",
+      "claim": "EXAMPLE ONLY: A synthetic measurement changes from one to two arbitrary units.",
+      "support_relation": "supports",
+      "pdf_page": 1,
+      "printed_page": 1,
+      "section": "Synthetic Results",
+      "locator": "Figure X (example placeholder)",
+      "quote": "EXAMPLE: the synthetic value increased from 1 to 2 arbitrary units.",
+      "caption": "EXAMPLE FIGURE — synthetic points only.",
+      "short_citation": "Synthetic source, Fig. X, PDF p. 1",
+      "conditions": ["No real experiment; values exist only to demonstrate the interface."],
+      "numbers": [
+        {"raw_text": "1 to 2 arbitrary units", "value": "1 to 2", "unit": "arbitrary units", "comparator": "synthetic baseline"}
+      ],
+      "asset_path": "/app/work/assets/EXAMPLE-figure.png"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human/agent actual rendered-slide review",
+  "type": "object",
+  "required": ["status", "reviewed_slides", "unreviewed_slides", "issues", "unresolved_critical_issues", "reviewed_render_deck_sha256", "reviewed_at"],
+  "properties": {
+    "status": {"type": "string", "enum": ["complete", "partial", "blocked"]},
+    "reviewed_slides": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+    "unreviewed_slides": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide", "severity", "description", "resolved"],
+        "properties": {
+          "slide": {"type": "integer", "minimum": 1},
+          "severity": {"type": "string", "enum": ["critical", "major", "minor"]},
+          "description": {"type": "string"},
+          "resolved": {"type": "boolean"},
+          "fix": {"type": "string"}
+        }
+      }
+    },
+    "unresolved_critical_issues": {"type": "array", "items": {"type": "string"}},
+    "reviewed_render_deck_sha256": {"type": "string"},
+    "reviewed_at": {"type": "string"},
+    "acknowledged_automated_warning_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Warnings actually inspected and consciously accepted; never list unseen warnings."},
+    "note": {"type": "string"}
+  }
+}

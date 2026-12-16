@@ -1,0 +1,24 @@
+{
+  "_example": "SYNTHETIC INTERFACE EXAMPLE ONLY — not an organizer case or scientific result",
+  "case_id": "EXAMPLE_SYNTHETIC_001",
+  "task": "EXAMPLE: Make exactly two slides for a methods audience from the synthetic source and actual template supplied by the user.",
+  "materials": {
+    "paper": "/input/EXAMPLE_ONLY.pdf",
+    "source_deck": "/input/EXAMPLE_TEMPLATE.pptx"
+  },
+  "output_contract": {
+    "type": "object",
+    "required": ["case_id", "status", "presentation", "evidence_map", "rendered_pdf", "previews", "sources", "uncertainty", "changes"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["complete", "partial", "blocked"]},
+      "presentation": {"type": "string"},
+      "evidence_map": {"type": "string"},
+      "rendered_pdf": {"type": "string"},
+      "previews": {"type": "array", "items": {"type": "string"}},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array", "items": {"type": "string"}},
+      "changes": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

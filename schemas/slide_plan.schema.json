@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-linked academic slide plan",
+  "type": "object",
+  "required": ["case_id", "existing_slides", "expected_slide_count", "slides"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "language": {"type": "string"},
+    "audience": {"type": "string"},
+    "duration_minutes": {"type": "number", "exclusiveMinimum": 0},
+    "existing_slides": {
+      "type": "string",
+      "enum": ["keep", "remove"],
+      "description": "Explicit authority decision. Starting decks normally require keep; removal is only for authorized template example slides."
+    },
+    "remove_slide_indices": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true, "description": "One-based original slides explicitly authorized for selective removal while existing_slides=keep."},
+    "expected_slide_count": {"type": "integer", "minimum": 1},
+    "slide_count_max": {"type": "integer", "minimum": 1},
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "evidence_ids", "notes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "action": {"type": "string", "enum": ["new", "edit", "keep"]},
+          "slide_index": {"type": "integer", "minimum": 1, "description": "One-based original source slide to edit/keep; never an insertion position."},
+          "insert_at": {"type": "integer", "minimum": 1, "description": "Optional one-based final insertion position for action=new."},
+          "clear_shape_names": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "description": "Explicit stale non-placeholder shapes to remove when editing an existing slide."},
+          "deck_slide_index": {"type": "integer", "minimum": 1, "description": "Populated by the builder in the final copied plan."},
+          "layout": {"type": "string", "description": "Actual layout name reported by inspect-deck."},
+          "layout_index": {"type": "integer", "minimum": 0, "description": "Zero-based global layout index reported by inspect-deck."},
+          "title": {"type": "string", "description": "Single slide claim or an honest metadata/navigation title."},
+          "claim": {"type": "string"},
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "evidence_ids"],
+              "properties": {
+                "text": {"type": "string", "minLength": 1},
+                "level": {"type": "integer", "minimum": 0, "maximum": 4},
+                "bold": {"type": "boolean"},
+                "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true}
+              }
+            }
+          },
+          "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+          "visuals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "evidence_id"],
+              "properties": {
+                "path": {"type": "string"},
+                "evidence_id": {"type": "string"},
+                "caption": {"type": "string"},
+                "placeholder_idx": {"type": "integer", "minimum": 0},
+                "box": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4, "description": "Picture left, top, width, height in inches."},
+                "box_normalized": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}], "minItems": 4, "maxItems": 4, "description": "Picture left, top, width, height as slide fractions."},
+                "caption_box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+                "show_caption": {"type": "boolean"},
+                "caption_font_size_pt": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          },
+          "notes": {
+            "type": "object",
+            "required": ["purpose", "talk_track", "transition", "evidence_ids"],
+            "properties": {
+              "purpose": {"type": "string", "minLength": 1},
+              "talk_track": {"type": "string", "minLength": 1},
+              "transition": {"type": "string", "minLength": 1},
+              "qa": {"type": "string"},
+              "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true}
+            }
+          },
+          "source_line": {"type": "string"},
+          "show_source_line": {"type": "boolean"},
+          "body_placeholder_idx": {"type": "integer", "minimum": 0},
+          "source_placeholder_idx": {"type": "integer", "minimum": 0},
+          "body_box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "body_box_normalized": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "title_box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "source_box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "text_column_fraction": {"type": "number", "exclusiveMinimum": 0.1, "maximum": 0.9},
+          "title_font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+          "body_font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+          "source_font_size_pt": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    }
+  }
+}
